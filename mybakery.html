@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bakery - Toko Roti Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel CSS */
+        :root {
+            --primary: #f8b500;
+            --secondary: #6c4a21;
+            --light: #f9f5eb;
+            --dark: #333333;
+            --success: #28a745;
+            --danger: #dc3545;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #e6a400;
+            transform: translateY(-2px);
+        }
+        
+        /* Produk Section */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .products {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+            margin-right: 0.5rem;
+        }
+        
+        .rating-value {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--primary);
+            border: none;
+            padding: 0.7rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #e6a400;
+        }
+        
+        .view-comments {
+            width: 100%;
+            background-color: #f0f0f0;
+            border: none;
+            padding: 0.7rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .view-comments:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Form Section */
+        .form-section {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-right: 1rem;
+        }
+        
+        .cart-item-details h4 {
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-price {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .quantity {
+            margin: 0 0.5rem;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #218838;
+        }
+        
+        /* Comments Modal */
+        .comments-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .comments-content {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .comments-list {
+            margin: 1.5rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .comment-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-text {
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        .add-comment-form {
+            margin-top: 1.5rem;
+        }
+        
+        .star-rating {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            margin-right: 0.2rem;
+            transition: color 0.2s;
+        }
+        
+        .star:hover, .star.active {
+            color: #ffc107;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <div class="logo">My<span>Bakery</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#produk">Produk</a></li>
+                    <li><a href="#tambah-produk">Tambah Produk</a></li>
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                    <li class="cart-icon" id="cartIcon">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Roti Segar dengan Rasa Premium</h1>
+            <p>Nikmati berbagai pilihan roti berkualitas tinggi yang dibuat dengan bahan-bahan terbaik dan penuh cinta.</p>
+            <a href="#produk" class="btn">Lihat Produk</a>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="produk">
+        <h2 class="section-title">Produk Kami</h2>
+        <div class="products" id="productList">
+            <!-- Produk akan dimuat melalui JavaScript -->
+        </div>
+    </section>
+
+    <!-- Form Tambah Produk -->
+    <section id="tambah-produk">
+        <h2 class="section-title">Tambah Produk Baru</h2>
+        <div class="form-section">
+            <div class="form-container">
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="productName">Nama Produk</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Harga (Rp)</label>
+                        <input type="number" id="productPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">URL Gambar Produk</label>
+                        <input type="url" id="productImage" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Deskripsi Produk</label>
+                        <textarea id="productDescription" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Tambah Produk</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Keranjang -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Item keranjang akan dimuat melalui JavaScript -->
+            </div>
+            <div class="cart-total">
+                Total: Rp <span id="cartTotal">0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Modal Komentar -->
+    <div class="comments-modal" id="commentsModal">
+        <div class="comments-content">
+            <div class="modal-header">
+                <h2 id="commentsProductTitle">Komentar Produk</h2>
+                <button class="close-modal" id="closeCommentsModal">&times;</button>
+            </div>
+            <div class="comments-list" id="commentsList">
+                <!-- Daftar komentar akan dimuat melalui JavaScript -->
+            </div>
+            <div class="add-comment-form">
+                <h3>Tambah Komentar</h3>
+                <div class="form-group">
+                    <label for="commentAuthor">Nama Anda</label>
+                    <input type="text" id="commentAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="commentText">Komentar</label>
+                    <textarea id="commentText" required></textarea>
+                </div>
+                <button class="btn" id="submitComment">Kirim Komentar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="tentang">
+        <p>Modern Bakery &copy; 2023 - Toko Roti Premium dengan Cita Rasa Terbaik</p>
+        <p>Hubungi kami: info@modernbakery.com | Telp: (021) 1234-5678</p>
+    </footer>
+
+    <script>
+        // Data produk awal
+        let products = [
+            {
+                id: 1,
+                name: "Cheesecake Classic",
+                price: 45000,
+                image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                description: "Cheesecake lembut dengan rasa keju yang kaya, dilengkapi dengan base biscuit yang renyah.",
+                rating: 4.5,
+                comments: [
+                    { author: "Rina", text: "Rasanya enak banget! Teksturnya lembut.", rating: 5 },
+                    { author: "Budi", text: "Worth the price! Akan beli lagi.", rating: 4 }
+                ]
+            },
+            {
+                id: 2,
+                name: "Chocolate Chip Muffin",
+                price: 25000,
+                image: "https://th.bing.com/th/id/OIP.wM7KFK9Ik6DwgP5gWmxqHwHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+                description: "Muffin cokelat dengan choco chips yang melimpah, lembut dan manis sempurna.",
+                rating: 4.2,
+                comments: [
+                    { author: "Sari", text: "Anak-anak suka banget!", rating: 4 },
+                    { author: "Andi", text: "Coklatnya banyak, enak!", rating: 5 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Sourdough Bread",
+                price: 35000,
+                image: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                description: "Roti sourdough dengan tekstur kenyal dan rasa asam yang khas, dibuat dengan fermentasi alami.",
+                rating: 4.7,
+                comments: [
+                    { author: "Dewi", text: "Teksturnya sempurna!", rating: 5 },
+                    { author: "Fajar", text: "Rasa asamnya pas, enak untuk sarapan.", rating: 4 }
+                ]
+            }
+        ];
+
+        // Keranjang belanja
+        let cart = [];
+        let nextProductId = 4;
+        let currentProductId = null; // Untuk menyimpan ID produk yang sedang dilihat komentarnya
+
+        // DOM Elements
+        const productList = document.getElementById('productList');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartCount = document.getElementById('cartCount');
+        const cartModal = document.getElementById('cartModal');
+        const closeModal = document.getElementById('closeModal');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const addProductForm = document.getElementById('addProductForm');
+        
+        // Elements untuk komentar
+        const commentsModal = document.getElementById('commentsModal');
+        const closeCommentsModal = document.getElementById('closeCommentsModal');
+        const commentsProductTitle = document.getElementById('commentsProductTitle');
+        const commentsList = document.getElementById('commentsList');
+        const commentAuthor = document.getElementById('commentAuthor');
+        const commentText = document.getElementById('commentText');
+        const submitComment = document.getElementById('submitComment');
+        const starRating = document.getElementById('starRating');
+
+        // Fungsi untuk menampilkan produk
+        function displayProducts() {
+            console.log("Menampilkan produk...", products); // Debug
+            productList.innerHTML = '';
+            
+            if (products.length === 0) {
+                productList.innerHTML = '<p>Belum ada produk.</p>';
+                return;
+            }
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">Rp ${product.price.toLocaleString()}</p>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                ${generateStarRating(product.rating)}
+                            </div>
+                            <span class="rating-value">${product.rating} (${product.comments.length} ulasan)</span>
+                        </div>
+                        <button class="add-to-cart" data-id="${product.id}">Tambah ke Keranjang</button>
+                        <button class="view-comments" data-id="${product.id}">Lihat Komentar (${product.comments.length})</button>
+                    </div>
+                `;
+                productList.appendChild(productCard);
+            });
+
+            // Inisialisasi event listener untuk semua tombol
+            initializeEventListeners();
+        }
+
+        // Fungsi untuk menghasilkan bintang rating
+        function generateStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '★';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '½';
+                } else {
+                    stars += '☆';
+                }
+            }
+            
+            return stars;
+        }
+
+        // Fungsi untuk menginisialisasi event listener
+        function initializeEventListeners() {
+            // Tombol tambah ke keranjang
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+            
+            // Tombol lihat komentar
+            document.querySelectorAll('.view-comments').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    openCommentsModal(productId);
+                });
+            });
+        }
+
+        // Fungsi untuk membuka modal komentar
+        function openCommentsModal(productId) {
+            currentProductId = productId;
+            const product = products.find(p => p.id === productId);
+            commentsProductTitle.textContent = `Komentar untuk ${product.name}`;
+            
+            // Tampilkan komentar
+            displayComments(product.comments);
+            
+            // Reset form
+            commentAuthor.value = '';
+            commentText.value = '';
+            resetStarRating();
+            
+            // Tampilkan modal
+            commentsModal.style.display = 'flex';
+        }
+
+        // Fungsi untuk menampilkan komentar
+        function displayComments(comments) {
+            commentsList.innerHTML = '';
+            
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<p>Belum ada komentar untuk produk ini.</p>';
+                return;
+            }
+            
+            comments.forEach(comment => {
+                const commentItem = document.createElement('div');
+                commentItem.className = 'comment-item';
+                commentItem.innerHTML = `
+                    <div class="comment-author">${comment.author}</div>
+                    <div class="comment-rating">${generateStarRating(comment.rating)}</div>
+                    <div class="comment-text">${comment.text}</div>
+                `;
+                commentsList.appendChild(commentItem);
+            });
+        }
+
+        // Fungsi untuk reset rating bintang
+        function resetStarRating() {
+            document.querySelectorAll('.star').forEach(star => {
+                star.classList.remove('active');
+            });
+        }
+
+        // Fungsi untuk menambah produk ke keranjang
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            alert(`${product.name} telah ditambahkan ke keranjang!`);
+        }
+
+        // Fungsi untuk memperbarui tampilan keranjang
+        function updateCart() {
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // Hitung total harga
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = total.toLocaleString();
+            
+            // Tampilkan item di keranjang
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-price">Rp ${item.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                        <span class="quantity">${item.quantity}</span>
+                        <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                        <button class="remove-item" data-id="${item.id}">Hapus</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Inisialisasi event listener untuk tombol di keranjang
+            initializeCartButtons();
+        }
+
+        // Fungsi untuk menginisialisasi event listener tombol di keranjang
+        function initializeCartButtons() {
+            // Tombol kurangi kuantitas
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    decreaseQuantity(productId);
+                });
+            });
+            
+            // Tombol tambah kuantitas
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    increaseQuantity(productId);
+                });
+            });
+            
+            // Tombol hapus item
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Fungsi untuk mengurangi kuantitas item
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item.quantity > 1) {
+                item.quantity -= 1;
+            } else {
+                removeFromCart(productId);
+                return;
+            }
+            updateCart();
+        }
+
+        // Fungsi untuk menambah kuantitas item
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            item.quantity += 1;
+            updateCart();
+        }
+
+        // Fungsi untuk menghapus item dari keranjang
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Fungsi untuk menambah produk baru
+        function addNewProduct(name, price, image, description) {
+            const newProduct = {
+                id: nextProductId,
+                name,
+                price: parseInt(price),
+                image,
+                description,
+                rating: 0,
+                comments: []
+            };
+            
+            products.push(newProduct);
+            nextProductId++;
+            
+            console.log("Produk baru ditambahkan:", newProduct); // Debug
+            console.log("Semua produk:", products); // Debug
+            
+            // Perbarui tampilan produk
+            displayProducts();
+            alert('Produk berhasil ditambahkan!');
+        }
+
+        // Fungsi untuk menambah komentar baru
+        function addNewComment(productId, author, text, rating) {
+            const product = products.find(p => p.id === productId);
+            product.comments.push({ author, text, rating: parseInt(rating) });
+            
+            // Hitung ulang rating rata-rata
+            const totalRating = product.comments.reduce((sum, comment) => sum + comment.rating, 0);
+            product.rating = (totalRating / product.comments.length).toFixed(1);
+            
+            // Perbarui tampilan produk
+            displayProducts();
+            
+            // Perbarui tampilan komentar
+            displayComments(product.comments);
+            
+            alert('Komentar berhasil ditambahkan!');
+        }
+
+        // Event Listeners
+        cartIcon.addEventListener('click', () => {
+            cartModal.style.display = 'flex';
+        });
+
+        closeModal.addEventListener('click', () => {
+            cartModal.style.display = 'none';
+        });
+
+        closeCommentsModal.addEventListener('click', () => {
+            commentsModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+            if (e.target === commentsModal) {
+                commentsModal.style.display = 'none';
+            }
+        });
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Keranjang belanja Anda kosong!');
+                return;
+            }
+            
+            alert('Terima kasih! Pesanan Anda sedang diproses. Total: Rp ' + 
+                  cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toLocaleString());
+            cart = [];
+            updateCart();
+            cartModal.style.display = 'none';
+        });
+
+        addProductForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const image = document.getElementById('productImage').value;
+            const description = document.getElementById('productDescription').value;
+            
+            // Validasi input
+            if (!name || !price || !image || !description) {
+                alert('Harap isi semua field!');
+                return;
+            }
+            
+            addNewProduct(name, price, image, description);
+            addProductForm.reset();
+        });
+
+        // Event listener untuk rating bintang
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', (e) => {
+                const rating = parseInt(e.target.getAttribute('data-rating'));
+                
+                // Reset semua bintang
+                document.querySelectorAll('.star').forEach(s => {
+                    s.classList.remove('active');
+                });
+                
+                // Aktifkan bintang yang dipilih
+                for (let i = 1; i <= rating; i++) {
+                    document.querySelector(`.star[data-rating="${i}"]`).classList.add('active');
+                }
+            });
+        });
+
+        // Event listener untuk submit komentar
+        submitComment.addEventListener('click', () => {
+            const author = commentAuthor.value.trim();
+            const text = commentText.value.trim();
+            const rating = document.querySelectorAll('.star.active').length;
+            
+            if (!author || !text || rating === 0) {
+                alert('Harap isi semua field termasuk rating!');
+                return;
+            }
+            
+            addNewComment(currentProductId, author, text, rating);
+            
+            // Reset form
+            commentAuthor.value = '';
+            commentText.value = '';
+            resetStarRating();
+        });
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Halaman dimuat, menampilkan produk...");
+            displayProducts();
+            updateCart();
+        });
+    </script>
+</body>
+</html>
